@@ -1,19 +1,21 @@
 const map = L.map('map').setView(
-[53.4084,-2.9916],
-12
+    [53.408640, -2.950437],
+    14
 );
 
 L.tileLayer(
-'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
-{
-attribution:'© OpenStreetMap contributors'
-}
+    'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
+    {
+        attribution: '© OpenStreetMap contributors'
+    }
 ).addTo(map);
 
-L.marker(
-[53.408640,-2.950437]
-)
-.addTo(map)
-.bindPopup(
-'Kensington Family Hub'
-);
+L.circleMarker(
+    [53.408640, -2.950437],
+    {
+        radius: 10,
+        color: 'red',
+        fillColor: 'red',
+        fillOpacity: 1
+    }
+).addTo(map);
