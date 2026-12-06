@@ -1,105 +1,17 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
 <title>Liverpool Family Support Directory</title>
 
-<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<link rel="stylesheet"
+href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 
-<style>
+<link rel="stylesheet" href="styles.css">
 
-body{
-    margin:0;
-    font-family:Arial,sans-serif;
-    background:#f4f7fb;
-}
-
-header{
-    background:linear-gradient(135deg,#005ea5,#0078d4);
-    color:white;
-    padding:40px 20px;
-}
-
-header h1{
-    margin:0;
-}
-
-.controls{
-    background:white;
-    padding:20px;
-    box-shadow:0 2px 8px rgba(0,0,0,0.1);
-}
-
-input,
-select{
-    width:100%;
-    padding:12px;
-    margin-bottom:10px;
-    border:1px solid #ddd;
-    border-radius:8px;
-    font-size:16px;
-}
-
-.layout{
-    display:flex;
-    gap:20px;
-    padding:20px;
-}
-
-.sidebar{
-    width:350px;
-    background:white;
-    border-radius:12px;
-    padding:15px;
-    overflow-y:auto;
-}
-
-#map{
-    flex:1;
-    height:700px;
-    border-radius:12px;
-}
-
-.card{
-    border:1px solid #ddd;
-    border-radius:10px;
-    padding:12px;
-    margin-bottom:12px;
-}
-
-.card h3{
-    margin-top:0;
-    color:#005ea5;
-}
-
-.tag{
-    display:inline-block;
-    background:#e8f3ff;
-    color:#005ea5;
-    padding:4px 10px;
-    border-radius:16px;
-    font-size:12px;
-    margin-bottom:8px;
-}
-
-@media(max-width:900px){
-
-    .layout{
-        flex-direction:column;
-    }
-
-    .sidebar{
-        width:100%;
-    }
-
-    #map{
-        height:450px;
-    }
-}
-
-</style>
 </head>
 
 <body>
@@ -159,4 +71,9 @@ All Areas
 
 </div>
 
-<script src="https://unpkg.com/leaflet@1.9.4/dist/
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+<script src="script.js"></script>
+
+</body>
+</html>
