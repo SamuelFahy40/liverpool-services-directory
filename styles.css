@@ -90,3 +90,9 @@ select{
 }
 
 }
+
+#map{
+    height:700px;
+    width:100%;
+    border:2px solid red;
+}
