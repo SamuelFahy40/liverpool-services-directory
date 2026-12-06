@@ -20,154 +20,76 @@ href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
 <style>
 
 :root{
-
-    --primary:#005ea5;
-    --secondary:#0078d4;
-    --light:#f7fafc;
-    --card:#ffffff;
-    --text:#1f2937;
-
-    --radius:18px;
+--primary:#005ea5;
+--secondary:#0078d4;
+--light:#f8fbff;
+--card:#ffffff;
+--text:#1f2937;
+--radius:18px;
 }
 
 *{
-    box-sizing:border-box;
+box-sizing:border-box;
 }
 
 body{
-
-    margin:0;
-
-    font-family:
-    "Inter",
-    sans-serif;
-
-    color:var(--text);
-
-    background:
-    linear-gradient(
-        to bottom,
-        #f8fbff,
-        #eef4f8
-    );
+margin:0;
+font-family:'Inter',sans-serif;
+background:linear-gradient(to bottom,#f8fbff,#eef4f8);
+color:var(--text);
 }
-
-/* ---------- HERO ---------- */
 
 header{
 
-    background:
-    linear-gradient(
-        135deg,
-        #005ea5,
-        #0078d4,
-        #4fa3ff
-    );
+background:
+linear-gradient(
+135deg,
+#005ea5,
+#0078d4,
+#4fa3ff
+);
 
-    color:white;
+color:white;
 
-    padding:70px 20px;
+padding:60px 20px;
 
-    box-shadow:
-    0 10px 30px rgba(0,0,0,.15);
+box-shadow:
+0 10px 30px rgba(0,0,0,.15);
 }
 
 .hero{
-
-    max-width:1000px;
-    margin:auto;
+max-width:1200px;
+margin:auto;
 }
 
 .hero h1{
-
-    margin:0;
-
-    font-size:clamp(
-        2rem,
-        5vw,
-        4rem
-    );
-
-    font-weight:800;
-
-    letter-spacing:-1px;
+margin:0;
+font-size:clamp(2rem,5vw,4rem);
+font-weight:800;
 }
 
 .hero p{
-
-    font-size:1.1rem;
-
-    max-width:700px;
-
-    margin-top:15px;
-
-    opacity:.95;
+font-size:1.1rem;
+max-width:700px;
 }
 
-/* ---------- SEARCH ---------- */
-
 .search-panel{
-
-    max-width:1200px;
-
-    margin:auto;
-
-    padding:25px;
+max-width:1200px;
+margin:auto;
+padding:24px;
 }
 
 .search-box{
 
-    background:white;
+background:white;
 
-    padding:20px;
+padding:20px;
 
-    border-radius:var(--radius);
+border-radius:var(--radius);
 
-    box-shadow:
-    0 6px 20px rgba(0,0,0,.08);
+box-shadow:
+0 8px 25px rgba(0,0,0,.08);
 }
 
-.search-box input{
-
-    width:100%;
-
-    border:none;
-
-    outline:none;
-
-    font-size:1rem;
-
-    padding:16px 18px;
-
-    border-radius:12px;
-
-    background:#f5f8fb;
-}
-
-/* ---------- LAYOUT ---------- */
-
-.container{
-
-    max-width:1200px;
-
-    margin:auto;
-
-    padding:0 25px 30px;
-
-    display:flex;
-
-    gap:24px;
-}
-
-.sidebar{
-
-    width:360px;
-
-    background:white;
-
-    border-radius:var(--radius);
-
-    padding:20px;
-
-    box-shadow:
-    0 10px 
+.search-box input,
+.search-box 
