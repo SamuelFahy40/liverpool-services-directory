@@ -1,95 +1,162 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
 <title>Liverpool Family Support Directory</title>
 
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-
-<link
-rel="stylesheet"
-href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
-/>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 
 <style>
 
-:root{
---primary:#005ea5;
---secondary:#0078d4;
---light:#f8fbff;
---card:#ffffff;
---text:#1f2937;
---radius:18px;
-}
-
-*{
-box-sizing:border-box;
-}
-
 body{
-margin:0;
-font-family:'Inter',sans-serif;
-background:linear-gradient(to bottom,#f8fbff,#eef4f8);
-color:var(--text);
+    margin:0;
+    font-family:Arial,sans-serif;
+    background:#f4f7fb;
 }
 
 header{
-
-background:
-linear-gradient(
-135deg,
-#005ea5,
-#0078d4,
-#4fa3ff
-);
-
-color:white;
-
-padding:60px 20px;
-
-box-shadow:
-0 10px 30px rgba(0,0,0,.15);
+    background:linear-gradient(135deg,#005ea5,#0078d4);
+    color:white;
+    padding:40px 20px;
 }
 
-.hero{
-max-width:1200px;
-margin:auto;
+header h1{
+    margin:0;
 }
 
-.hero h1{
-margin:0;
-font-size:clamp(2rem,5vw,4rem);
-font-weight:800;
+.controls{
+    background:white;
+    padding:20px;
+    box-shadow:0 2px 8px rgba(0,0,0,0.1);
 }
 
-.hero p{
-font-size:1.1rem;
-max-width:700px;
+input,
+select{
+    width:100%;
+    padding:12px;
+    margin-bottom:10px;
+    border:1px solid #ddd;
+    border-radius:8px;
+    font-size:16px;
 }
 
-.search-panel{
-max-width:1200px;
-margin:auto;
-padding:24px;
+.layout{
+    display:flex;
+    gap:20px;
+    padding:20px;
 }
 
-.search-box{
-
-background:white;
-
-padding:20px;
-
-border-radius:var(--radius);
-
-box-shadow:
-0 8px 25px rgba(0,0,0,.08);
+.sidebar{
+    width:350px;
+    background:white;
+    border-radius:12px;
+    padding:15px;
+    overflow-y:auto;
 }
 
-.search-box input,
-.search-box 
+#map{
+    flex:1;
+    height:700px;
+    border-radius:12px;
+}
+
+.card{
+    border:1px solid #ddd;
+    border-radius:10px;
+    padding:12px;
+    margin-bottom:12px;
+}
+
+.card h3{
+    margin-top:0;
+    color:#005ea5;
+}
+
+.tag{
+    display:inline-block;
+    background:#e8f3ff;
+    color:#005ea5;
+    padding:4px 10px;
+    border-radius:16px;
+    font-size:12px;
+    margin-bottom:8px;
+}
+
+@media(max-width:900px){
+
+    .layout{
+        flex-direction:column;
+    }
+
+    .sidebar{
+        width:100%;
+    }
+
+    #map{
+        height:450px;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+
+<h1>
+Liverpool Family Support Directory
+</h1>
+
+<p>
+Support services across Liverpool
+</p>
+
+</header>
+
+<div class="controls">
+
+<input
+id="searchBox"
+placeholder="Search services..."
+>
+
+<select id="postcodeFilter">
+
+<option value="">
+All Areas
+</option>
+
+<option value="L3">L3</option>
+<option value="L4">L4</option>
+<option value="L7">L7</option>
+<option value="L8">L8</option>
+<option value="L9">L9</option>
+<option value="L11">L11</option>
+<option value="L18">L18</option>
+<option value="L24">L24</option>
+<option value="L25">L25</option>
+
+</select>
+
+</div>
+
+<div class="layout">
+
+<div class="sidebar">
+
+<h2>Services</h2>
+
+<div id="count"></div>
+
+<div id="serviceList"></div>
+
+</div>
+
+<div id="map"></div>
+
+</div>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/
