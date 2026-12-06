@@ -1,10 +1,309 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-  <title>Liverpool Services Directory</title>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>Liverpool Family Support Directory</title>
+
+<link
+rel="stylesheet"
+href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+/>
+
+<style>
+
+body{
+    margin:0;
+    font-family:Arial,sans-serif;
+    background:#f5f7fa;
+}
+
+header{
+    background:#005ea5;
+    color:white;
+    padding:20px;
+}
+
+h1{
+    margin:0;
+}
+
+.search{
+    background:white;
+    padding:15px;
+}
+
+input{
+    width:100%;
+    padding:12px;
+    font-size:16px;
+    box-sizing:border-box;
+}
+
+.container{
+    display:flex;
+    flex-wrap:wrap;
+}
+
+#map{
+    flex:2;
+    min-height:600px;
+}
+
+.sidebar{
+    flex:1;
+    min-width:320px;
+    background:white;
+    padding:15px;
+}
+
+.card{
+    border:1px solid #ddd;
+    padding:10px;
+    margin-bottom:10px;
+    border-radius:8px;
+    cursor:pointer;
+}
+
+.card:hover{
+    border-color:#005ea5;
+}
+
+button{
+    background:#005ea5;
+    color:white;
+    border:none;
+    padding:10px;
+    border-radius:5px;
+    cursor:pointer;
+}
+
+@media(max-width:768px){
+
+    .container{
+        flex-direction:column;
+    }
+
+    #map{
+        height:450px;
+    }
+}
+
+</style>
+
 </head>
+
 <body>
-  <h1>Liverpool Services Directory</h1>
-  <p>My website is live.</p>
+
+<header>
+
+<h1>Liverpool Family Support Directory</h1>
+
+<p>
+Find local support services for children, young people and families.
+</p>
+
+</header>
+
+<div class="search">
+
+<input
+id="searchBox"
+placeholder="Search by service name or area..."
+>
+
+</div>
+
+<div class="container">
+
+<div id="map"></div>
+
+<div class="sidebar">
+
+<h2>Family Hubs</h2>
+
+<div id="serviceList"></div>
+
+</div>
+
+</div>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+<script>
+
+const services=[
+
+{
+name:"Granby Family Hub",
+area:"Toxteth",
+postcode:"L8 2TU",
+lat:53.394604,
+lng:-2.956506
+},
+
+{
+name:"Kensington Family Hub",
+area:"Kensington",
+postcode:"L7 2QR",
+lat:53.408640,
+lng:-2.950437
+},
+
+{
+name:"Belle Vale Family Hub",
+area:"Belle Vale",
+postcode:"L25 2RW",
+lat:53.390560,
+lng:-2.861142
+},
+
+{
+name:"Fazakerley Family Hub",
+area:"Fazakerley",
+postcode:"L9 9EH",
+lat:53.469048,
+lng:-2.939841
+}
+
+];
+
+const map=L.map("map").setView(
+[53.4084,-2.9916],
+12
+);
+
+L.tileLayer(
+"https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+{
+attribution:"© OpenStreetMap contributors"
+}
+).addTo(map);
+
+const markerData=[];
+
+services.forEach(service=>{
+
+const marker=L.marker([
+service.lat,
+service.lng
+]).addTo(map);
+
+marker.bindPopup(`
+<b>${service.name}</b><br>
+${service.area}<br>
+${service.postcode}
+`);
+
+markerData.push({
+marker,
+service
+});
+
+});
+
+const serviceList=
+document.getElementById(
+"serviceList"
+);
+
+const searchBox=
+document.getElementById(
+"searchBox"
+);
+
+function renderServices(){
+
+const search=
+searchBox.value.toLowerCase();
+
+serviceList.innerHTML="";
+
+markerData.forEach(item=>{
+
+const service=
+item.service;
+
+const match=
+
+service.name
+.toLowerCase()
+.includes(search)
+
+||
+
+service.area
+.toLowerCase()
+.includes(search);
+
+if(match){
+
+item.marker.addTo(map);
+
+const card=
+document.createElement("div");
+
+card.className="card";
+
+card.innerHTML=`
+
+<h3>
+${service.name}
+</h3>
+
+<p>
+${service.area}
+</p>
+
+<p>
+${service.postcode}
+</p>
+
+<button>
+View on map
+</button>
+
+`;
+
+card.onclick=()=>{
+
+map.setView(
+[
+service.lat,
+service.lng
+],
+15
+);
+
+item.marker.openPopup();
+
+};
+
+serviceList.appendChild(card);
+
+}
+else{
+
+map.removeLayer(
+item.marker
+);
+
+}
+
+});
+
+}
+
+searchBox.addEventListener(
+"input",
+renderServices
+);
+
+renderServices();
+
+</script>
+
 </body>
 </html>
